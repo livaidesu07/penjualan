@@ -1,3 +1,14 @@
+
+:root {
+    --primary: #176b3a;
+    --primary-dark: #104d2b;
+    --primary-light: #23864b;
+    --accent: #d6b85a;
+    --text: #202b3c;
+    --muted: #8290a3;
+    --background: #f3f7f4;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -6,8 +17,8 @@
 
 body {
     font-family: "Segoe UI", Arial, sans-serif;
-    background: #f3f5f9;
-    color: #202b3c;
+    background: var(--background);
+    color: var(--text);
     min-height: 100vh;
 }
 
@@ -20,7 +31,13 @@ body {
 
 .login-left {
     width: 48%;
-    background: linear-gradient(145deg, #172b4d, #243f68);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(16, 77, 43, 0.92),
+            rgba(23, 107, 58, 0.82)
+        ),
+        url("../images/Background%20UCA.jpg") center/cover no-repeat;
     color: white;
     padding: 55px 65px;
     display: flex;
@@ -41,8 +58,8 @@ body {
     width: 42px;
     height: 42px;
     border-radius: 12px;
-    background: #e8b85c;
-    color: #172b4d;
+    background: var(--accent);
+    color: var(--primary-dark);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -55,7 +72,7 @@ body {
 }
 
 .eyebrow {
-    color: #e8b85c;
+    color: var(--accent);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 3px;
@@ -69,14 +86,14 @@ body {
 }
 
 .welcome p {
-    color: #d1d9e5;
+    color: #e0eee5;
     line-height: 1.9;
     font-size: 15px;
     max-width: 430px;
 }
 
 .left-footer {
-    color: #aebbd0;
+    color: #c4d9cb;
     font-size: 12px;
 }
 
@@ -100,7 +117,7 @@ body {
 }
 
 .login-label {
-    color: #b08335;
+    color: var(--primary);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -109,11 +126,11 @@ body {
 .login-heading h2 {
     font-size: 32px;
     margin: 14px 0 8px;
-    color: #202b3c;
+    color: var(--text);
 }
 
 .login-heading p {
-    color: #8290a3;
+    color: var(--muted);
     font-size: 14px;
 }
 
@@ -155,19 +172,19 @@ body {
 .form-group input {
     width: 100%;
     height: 51px;
-    border: 1px solid #dce2eb;
+    border: 1px solid #dce7df;
     background: white;
     border-radius: 9px;
     padding: 0 15px;
     outline: none;
     font-size: 14px;
-    color: #202b3c;
+    color: var(--text);
     transition: 0.2s;
 }
 
 .form-group input:focus {
-    border-color: #b08335;
-    box-shadow: 0 0 0 3px rgba(176, 131, 53, 0.12);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(23, 107, 58, 0.12);
 }
 
 .form-group input::placeholder {
@@ -189,7 +206,7 @@ body {
     transform: translateY(-50%);
     border: none;
     background: none;
-    color: #8a6a31;
+    color: var(--primary);
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -200,7 +217,7 @@ body {
 .login-button {
     width: 100%;
     height: 52px;
-    background: #1e3558;
+    background: var(--primary);
     color: white;
     border: none;
     border-radius: 9px;
@@ -217,7 +234,7 @@ body {
 }
 
 .login-button:hover {
-    background: #2c4b76;
+    background: var(--primary-light);
     transform: translateY(-1px);
 }
 
@@ -232,7 +249,7 @@ body {
 
 .lock-icon {
     margin-right: 6px;
-    color: #b08335;
+    color: var(--primary);
 }
 
 /* RESPONSIVE */
@@ -264,4 +281,13 @@ body {
         width: 100%;
         padding: 45px 25px;
     }
+}
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background: white;
+    padding: 4px;
+    border-radius: 10px;
 }

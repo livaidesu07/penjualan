@@ -1,30 +1,42 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Barang</title>
+    <title>Data Barang | UCA POS</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/barang.css') }}">
 </head>
 <body>
 
     <aside class="sidebar">
-        <h2>POS PENJUALAN</h2>
-        <p class="sidebar-subtitle">Sistem Informasi Penjualan</p>
+        <div class="sidebar-brand">
+            <img
+                src="{{ url_for('static', filename='images/Logo UCA.png') }}"
+                alt="Logo UCA"
+                class="sidebar-logo"
+            >
+            <div>
+                <h2>UCA POS</h2>
+                <p class="sidebar-subtitle">Sistem Informasi Penjualan</p>
+            </div>
+        </div>
 
         <nav>
-            <a href="/">Dashboard</a>
-            <a href="/pelanggan">Data Pelanggan</a>
-            <a href="/barang" class="active">Data Barang</a>
-            <a href="/transaksi">Transaksi</a>
-            <a href="/laporan">Laporan</a>
+            <a href="{{ url_for('index') }}">Dashboard</a>
+            <a href="{{ url_for('pelanggan') }}">Data Pelanggan</a>
+            <a href="{{ url_for('barang') }}" class="active">Data Barang</a>
+            <a href="{{ url_for('transaksi') }}">Transaksi</a>
+            <a href="{{ url_for('laporan') }}">Laporan</a>
         </nav>
     </aside>
 
     <main class="main-content">
         <header class="topbar">
             <div>
+                <p class="campus-label">UNIVERSITAS CENDEKIA ABDITAMA</p>
                 <h1>Data Barang</h1>
                 <p>Kelola informasi barang, harga, dan stok.</p>
             </div>
@@ -101,6 +113,10 @@
                 ← Kembali ke Dashboard
             </a>
         </section>
+
+        <footer class="page-footer">
+            © 2026 Universitas Cendekia Abditama.
+        </footer>
     </main>
 
 </body>

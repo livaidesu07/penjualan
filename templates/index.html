@@ -1,51 +1,63 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Penjualan</title>
+    <title>Dashboard | UCA POS Penjualan</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
     <aside class="sidebar">
-        <h2>POS PENJUALAN</h2>
-        <p class="sidebar-subtitle">Sistem Informasi Penjualan</p>
+        <div class="sidebar-brand">
+            <img
+                src="{{ url_for('static', filename='images/Logo UCA.png') }}"
+                alt="Logo UCA"
+                class="sidebar-logo"
+            >
+            <div>
+                <h2>UCA POS</h2>
+                <p class="sidebar-subtitle">Sistem Informasi Penjualan</p>
+            </div>
+        </div>
 
         <nav>
-    <a href="{{ url_for('index') }}">Dashboard</a>
-    <a href="{{ url_for('pelanggan') }}">Data Pelanggan</a>
-    <a href="{{ url_for('barang') }}">Data Barang</a>
-    <a href="{{ url_for('transaksi') }}">Transaksi</a>
-    <a href="{{ url_for('laporan') }}">Laporan</a>
+            <a href="{{ url_for('index') }}">Dashboard</a>
+            <a href="{{ url_for('pelanggan') }}">Data Pelanggan</a>
+            <a href="{{ url_for('barang') }}">Data Barang</a>
+            <a href="{{ url_for('transaksi') }}">Transaksi</a>
+            <a href="{{ url_for('laporan') }}">Laporan</a>
         </nav>
-        
     </aside>
 
     <main class="main-content">
         <header class="topbar">
-             <div>
-        <h1>Dashboard</h1>
-        <p>Selamat datang di Sistem Informasi Penjualan.</p>
-    </div>
+            <div>
+                <h1>Dashboard</h1>
+                <p>Selamat datang di Sistem Informasi Penjualan UCA.</p>
+            </div>
 
-    <div class="topbar-actions">
-        <span class="admin-label">
-            {{ session.get('nama_lengkap', 'Administrator') }}
-        </span>
+            <div class="topbar-actions">
+                <span class="admin-label">
+                    {{ session.get('nama_lengkap', 'Administrator') }}
+                </span>
 
-        <form action="{{ url_for('logout') }}" method="POST">
-            <button type="submit" class="logout-button">
-                Logout
-            </button>
-        </form>
-    </div>
+                <form action="{{ url_for('logout') }}" method="POST">
+                    <button type="submit" class="logout-button">
+                        Logout
+                    </button>
+                </form>
+            </div>
         </header>
 
         <section class="welcome-card">
-            <p class="eyebrow">SISTEM INFORMASI PENJUALAN</p>
-            <h2>Kelola Penjualan Lebih Mudah</h2>
-            <p>Pantau data pelanggan, barang, dan transaksi melalui satu halaman.</p>
+            <p class="eyebrow">UNIVERSITAS CENDEKIA ABDITAMA</p>
+            <h2>Selamat Datang di UCA POS</h2>
+            <p>
+                Sistem Informasi Penjualan untuk membantu pengelolaan
+                data pelanggan, barang, dan transaksi secara lebih mudah.
+            </p>
         </section>
 
         <section class="stats-grid">
@@ -96,6 +108,8 @@
         </section>
 
         <footer>
+            © 2026 Universitas Cendekia Abditama.
+            <br>
             Sistem Informasi Penjualan — Python, Flask & MySQL
         </footer>
     </main>

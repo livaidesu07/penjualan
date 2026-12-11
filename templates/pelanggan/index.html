@@ -1,24 +1,35 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Pelanggan</title>
+    <title>Data Pelanggan | UCA POS</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/pelanggan.css') }}">
 </head>
 <body>
 
     <aside class="sidebar">
-        <h2>POS PENJUALAN</h2>
-        <p class="sidebar-subtitle">Sistem Informasi Penjualan</p>
+        <div class="sidebar-brand">
+            <img
+                src="{{ url_for('static', filename='images/Logo UCA.png') }}"
+                alt="Logo UCA"
+                class="sidebar-logo"
+            >
+            <div>
+                <h2>UCA POS</h2>
+                <p class="sidebar-subtitle">Sistem Informasi Penjualan</p>
+            </div>
+        </div>
 
         <nav>
-            <a href="/">Dashboard</a>
-            <a href="/pelanggan" class="active">Data Pelanggan</a>
-            <a href="/barang">Data Barang</a>
-            <a href="/transaksi">Transaksi</a>
-            <a href="/laporan">Laporan</a>
+            <a href="{{ url_for('index') }}">Dashboard</a>
+            <a href="{{ url_for('pelanggan') }}" class="active">Data Pelanggan</a>
+            <a href="{{ url_for('barang') }}">Data Barang</a>
+            <a href="{{ url_for('transaksi') }}">Transaksi</a>
+            <a href="{{ url_for('laporan') }}">Laporan</a>
         </nav>
     </aside>
 
@@ -26,7 +37,7 @@
         <header class="topbar">
             <div>
                 <h1>Data Pelanggan</h1>
-                <p>Kelola informasi pelanggan yang terdaftar.</p>
+                <p>Kelola informasi pelanggan yang terdaftar di UCA POS.</p>
             </div>
             <span class="admin-label">Administrator</span>
         </header>
@@ -43,6 +54,7 @@
                     <h2>Daftar Pelanggan</h2>
                     <p>Total {{ pelanggan|length }} data pelanggan</p>
                 </div>
+
                 <a class="btn-primary" href="{{ url_for('tambah_pelanggan') }}">
                     + Tambah Pelanggan
                 </a>
@@ -60,6 +72,7 @@
                             <th>Aksi</th>
                         </tr>
                     </thead>
+
                     <tbody>
                         {% for p in pelanggan %}
                         <tr>
@@ -96,8 +109,16 @@
                 </table>
             </div>
 
-            <a class="back-link" href="/">← Kembali ke Dashboard</a>
+            <a class="back-link" href="{{ url_for('index') }}">
+                ← Kembali ke Dashboard
+            </a>
         </section>
+
+        <footer>
+            © 2026 Universitas Cendekia Abditama.
+            <br>
+            Sistem Informasi Penjualan
+        </footer>
     </main>
 
 </body>

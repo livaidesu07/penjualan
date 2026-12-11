@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan Penjualan</title>
+    <title>Laporan Penjualan | UCA POS</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
@@ -14,8 +15,17 @@
 <body>
 
 <aside class="sidebar">
-    <h2>POS PENJUALAN</h2>
-    <p class="sidebar-subtitle">Sistem Informasi Penjualan</p>
+    <div class="sidebar-brand">
+        <img
+            src="{{ url_for('static', filename='images/Logo UCA.png') }}"
+            alt="Logo UCA"
+            class="sidebar-logo"
+        >
+        <div>
+            <h2>UCA POS</h2>
+            <p class="sidebar-subtitle">Sistem Informasi Penjualan</p>
+        </div>
+    </div>
 
     <nav>
         <a href="{{ url_for('index') }}">Dashboard</a>
@@ -30,13 +40,14 @@
 
     <header class="topbar">
         <div>
+            <p class="campus-label">UNIVERSITAS CENDEKIA ABDITAMA</p>
             <h1>Laporan Penjualan</h1>
             <p>Informasi seluruh transaksi penjualan.</p>
         </div>
 
         <a href="{{ url_for('rekapitulasi_laporan') }}" class="btn btn-primary">
-    Rekapitulasi Penjualan
-</a>
+            Rekapitulasi Penjualan
+        </a>
 
         <span class="admin-label">Administrator</span>
     </header>
@@ -102,6 +113,10 @@
         </a>
 
     </section>
+
+    <footer class="page-footer">
+        © 2026 Universitas Cendekia Abditama.
+    </footer>
 
 </main>
 

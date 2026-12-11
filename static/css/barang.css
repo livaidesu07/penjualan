@@ -1,8 +1,20 @@
+
+:root {
+    --primary: #176b3a;
+    --primary-dark: #104d2b;
+    --primary-light: #23864b;
+    --background: #f3f7f4;
+}
+
+/* =========================================
+   TABEL DATA BARANG
+========================================= */
+
 .table-card {
     background: white;
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(20, 35, 60, 0.04);
+    box-shadow: 0 4px 15px rgba(20, 60, 35, 0.05);
 }
 
 .table-heading {
@@ -16,6 +28,7 @@
 .table-heading h2 {
     font-size: 20px;
     margin-bottom: 7px;
+    color: var(--primary-dark);
 }
 
 .table-heading p {
@@ -37,13 +50,17 @@
 }
 
 .btn-primary {
-    background: #314563;
+    background: var(--primary);
     color: white;
 }
 
+.btn-primary:hover {
+    background: var(--primary-light);
+}
+
 .btn-edit {
-    background: #e8eef8;
-    color: #314563;
+    background: #e5f2e9;
+    color: var(--primary-dark);
 }
 
 .btn-delete {
@@ -66,12 +83,12 @@ th,
 td {
     padding: 15px 12px;
     text-align: left;
-    border-bottom: 1px solid #e8ecf3;
+    border-bottom: 1px solid #e5eee7;
 }
 
 th {
-    background: #f7f8fb;
-    color: #526176;
+    background: #edf5ef;
+    color: var(--primary-dark);
     font-weight: 600;
 }
 
@@ -115,9 +132,13 @@ td {
 .back-link {
     display: inline-block;
     margin-top: 25px;
-    color: #314563;
+    color: var(--primary);
     text-decoration: none;
     font-size: 13px;
+}
+
+.back-link:hover {
+    color: var(--primary-light);
 }
 
 @media (max-width: 700px) {
@@ -126,6 +147,11 @@ td {
         flex-direction: column;
     }
 }
+
+/* =========================================
+   FORM INPUT
+========================================= */
+
 form p {
     margin: 18px 0 7px;
     color: #354257;
@@ -137,16 +163,20 @@ form input {
     width: 100%;
     max-width: 500px;
     padding: 12px;
-    border: 1px solid #d9dfeb;
+    border: 1px solid #d9e5dc;
     border-radius: 7px;
     font-size: 14px;
     margin-bottom: 5px;
 }
 
 form input:focus {
-    outline: 2px solid #cbd8ed;
-    border-color: #314563;
+    outline: 2px solid #c7e2cf;
+    border-color: var(--primary);
 }
+
+/* =========================================
+   FORM EDIT BARANG
+========================================= */
 
 .edit-form-container {
     min-height: 100vh;
@@ -155,6 +185,7 @@ form input:focus {
     align-items: center;
     padding: 40px;
     box-sizing: border-box;
+    background: var(--background);
 }
 
 .edit-form-container .table-card {
@@ -166,7 +197,7 @@ form input:focus {
 
 .edit-form-container h1 {
     font-size: 36px;
-    color: #24344d;
+    color: var(--primary-dark);
     margin-bottom: 0;
 }
 
@@ -194,6 +225,10 @@ form input:focus {
     }
 }
 
+/* =========================================
+   FORM TAMBAH BARANG
+========================================= */
+
 .add-form-container {
     min-height: 100vh;
     display: flex;
@@ -201,7 +236,7 @@ form input:focus {
     align-items: center;
     padding: 40px;
     box-sizing: border-box;
-    background: #f4f6fb;
+    background: var(--background);
 }
 
 .add-form-container .table-card {
@@ -213,7 +248,7 @@ form input:focus {
 
 .add-form-container h1 {
     font-size: 36px;
-    color: #24344d;
+    color: var(--primary-dark);
     margin-bottom: 0;
 }
 

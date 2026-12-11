@@ -1,23 +1,46 @@
+
+:root {
+    --primary: #176b3a;
+    --primary-dark: #104d2b;
+    --primary-light: #23864b;
+    --background: #f3f7f4;
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    padding: 30px;
+    padding: 0;
     font-family: Arial, sans-serif;
-    background: #f4f6f9;
+    background: var(--background);
     color: #333;
 }
 
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 40px;
+}
+
+/* =========================================
+   CONTAINER TRANSAKSI
+========================================= */
+
 .transaksi-container {
     width: 100%;
-    max-width: 1150px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 30px 0 0;
     padding: 30px;
     background: #fff;
     border-radius: 12px;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, .07);
+    box-shadow: 0 3px 15px rgba(20, 60, 35, 0.05);
 }
 
 .transaksi-header {
@@ -31,18 +54,29 @@ body {
 
 .transaksi-container h2 {
     margin-top: 0;
+    color: var(--primary-dark);
 }
 
 .transaksi-container h3 {
     margin-top: 25px;
+    color: var(--primary-dark);
 }
+
+.transaksi-header h2 {
+    margin: 0;
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
 .btn {
     display: inline-block;
     padding: 11px 17px;
     border: none;
     border-radius: 6px;
     color: white;
-    background: #2563eb;
+    background: var(--primary);
     text-decoration: none;
     font-size: 14px;
     cursor: pointer;
@@ -53,11 +87,11 @@ body {
 }
 
 .btn-primary {
-    background: #2563eb;
+    background: var(--primary);
 }
 
 .btn-success {
-    background: #15803d;
+    background: #23864b;
 }
 
 .btn-danger {
@@ -68,6 +102,15 @@ body {
     background: #64748b;
 }
 
+/* =========================================
+   TABEL TRANSAKSI
+========================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
 .transaksi-table {
     width: 100%;
     border-collapse: collapse;
@@ -76,18 +119,18 @@ body {
 .transaksi-table th,
 .transaksi-table td {
     padding: 14px;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5eee7;
     text-align: left;
 }
 
 .transaksi-table th {
-    background: #f8fafc;
-    color: #475569;
+    background: #edf5ef;
+    color: var(--primary-dark);
 }
 
 .transaksi-total {
     font-weight: bold;
-    color: #15803d;
+    color: var(--primary);
 }
 
 .transaksi-empty {
@@ -96,17 +139,22 @@ body {
     color: #777;
 }
 
+/* =========================================
+   FORM TRANSAKSI
+========================================= */
+
 .transaksi-form label {
     display: block;
     margin: 15px 0 7px;
     font-weight: bold;
+    color: #354257;
 }
 
 .transaksi-form input,
 .transaksi-form select {
     width: 100%;
     padding: 11px;
-    border: 1px solid #d1d5db;
+    border: 1px solid #d1dfd5;
     border-radius: 6px;
     font-size: 14px;
 }
@@ -114,8 +162,12 @@ body {
 .transaksi-form input:focus,
 .transaksi-form select:focus {
     outline: none;
-    border-color: #2563eb;
+    border-color: var(--primary);
 }
+
+/* =========================================
+   ITEM TRANSAKSI
+========================================= */
 
 .item-row {
     display: grid;
@@ -124,7 +176,7 @@ body {
     align-items: end;
     margin-bottom: 15px;
     padding: 15px;
-    background: #f8fafc;
+    background: #f0f6f1;
     border-radius: 8px;
 }
 
@@ -135,19 +187,28 @@ body {
 .subtotal {
     min-height: 40px;
     padding: 11px;
-    background: #e2e8f0;
+    background: #e2eee5;
     border-radius: 6px;
 }
+
+/* =========================================
+   TOTAL TRANSAKSI
+========================================= */
 
 .total-box {
     margin-top: 25px;
     padding: 20px;
-    background: #f1f5f9;
+    background: #edf5ef;
     border-radius: 8px;
     text-align: right;
     font-size: 20px;
     font-weight: bold;
+    color: var(--primary-dark);
 }
+
+/* =========================================
+   ACTIONS
+========================================= */
 
 .transaksi-actions {
     display: flex;
@@ -155,6 +216,10 @@ body {
     flex-wrap: wrap;
     margin-top: 25px;
 }
+
+/* =========================================
+   FLASH MESSAGE
+========================================= */
 
 .flash {
     padding: 12px;
@@ -172,67 +237,9 @@ body {
     color: #991b1b;
 }
 
-@media (max-width: 700px) {
-    body {
-        padding: 12px;
-    }
-
-    .transaksi-container {
-        padding: 18px;
-        overflow-x: auto;
-    }
-
-    .transaksi-table {
-        min-width: 650px;
-    }
-
-    .item-row {
-        grid-template-columns: 1fr;
-    }
-}
-
-body {
-    margin: 0;
-    padding: 0;
-    background: #f4f6f9;
-}
-
-.dashboard-container {
-    display: flex;
-    min-height: 100vh;
-}
-
-.main-content {
-    flex: 1;
-    min-width: 0;
-    padding: 35px 40px;
-}
-
-.transaksi-container {
-    width: 100%;
-    max-width: none;
-    margin: 30px 0 0;
-    padding: 30px;
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
-}
-
-.transaksi-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-}
-
-.transaksi-header h2 {
-    margin: 0;
-}
-
-.table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-}
+/* =========================================
+   RESPONSIVE
+========================================= */
 
 @media (max-width: 768px) {
     .main-content {
@@ -247,5 +254,15 @@ body {
         align-items: flex-start;
         gap: 15px;
         flex-direction: column;
+    }
+}
+
+@media (max-width: 700px) {
+    .transaksi-table {
+        min-width: 650px;
+    }
+
+    .item-row {
+        grid-template-columns: 1fr;
     }
 }

@@ -3,11 +3,18 @@
    DASHBOARD DATA PELANGGAN
 ========================================= */
 
+:root {
+    --primary: #176b3a;
+    --primary-dark: #104d2b;
+    --primary-light: #23864b;
+    --background: #f3f7f4;
+}
+
 .table-card {
     background: white;
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(20, 35, 60, 0.04);
+    box-shadow: 0 4px 15px rgba(20, 60, 35, 0.05);
 }
 
 .table-heading {
@@ -21,7 +28,7 @@
 .table-heading h2 {
     font-size: 20px;
     margin-bottom: 7px;
-    color: #24344d;
+    color: var(--primary-dark);
 }
 
 .table-heading p {
@@ -43,13 +50,17 @@
 }
 
 .btn-primary {
-    background: #314563;
+    background: var(--primary);
     color: white;
 }
 
+.btn-primary:hover {
+    background: var(--primary-light);
+}
+
 .btn-edit {
-    background: #e8eef8;
-    color: #314563;
+    background: #e5f2e9;
+    color: var(--primary-dark);
 }
 
 .btn-delete {
@@ -72,12 +83,12 @@
 .table-card td {
     padding: 15px 12px;
     text-align: left;
-    border-bottom: 1px solid #e8ecf3;
+    border-bottom: 1px solid #e5eee7;
 }
 
 .table-card th {
-    background: #f7f8fb;
-    color: #526176;
+    background: #edf5ef;
+    color: var(--primary-dark);
     font-weight: 600;
 }
 
@@ -121,9 +132,13 @@
 .back-link {
     display: inline-block;
     margin-top: 25px;
-    color: #314563;
+    color: var(--primary);
     text-decoration: none;
     font-size: 13px;
+}
+
+.back-link:hover {
+    color: var(--primary-light);
 }
 
 @media (max-width: 700px) {
@@ -133,28 +148,30 @@
     }
 }
 
+/* =========================================
+   FORM TAMBAH PELANGGAN
+========================================= */
+
 .form-page {
     width: 100%;
     min-height: 100vh;
     padding: 40px;
     box-sizing: border-box;
-    background: #f4f6fb;
-
+    background: var(--background);
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
 .form-card {
-     width: 100%;
+    width: 100%;
     max-width: 1400px;
     margin: 0 auto;
     box-sizing: border-box;
-
     background: white;
     padding: 30px;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(20, 35, 60, 0.04);
+    box-shadow: 0 4px 15px rgba(20, 60, 35, 0.05);
 }
 
 .form-heading {
@@ -163,7 +180,7 @@
 
 .form-heading h2 {
     font-size: 24px;
-    color: #24344d;
+    color: var(--primary-dark);
     margin-bottom: 7px;
 }
 
@@ -190,7 +207,7 @@
     width: 100%;
     max-width: 600px;
     padding: 12px;
-    border: 1px solid #d9dfeb;
+    border: 1px solid #d9e5dc;
     border-radius: 7px;
     font-size: 14px;
     font-family: inherit;
@@ -203,8 +220,8 @@
 
 .form-group input:focus,
 .form-group textarea:focus {
-    outline: 2px solid #cbd8ed;
-    border-color: #314563;
+    outline: 2px solid #c7e2cf;
+    border-color: var(--primary);
 }
 
 .form-actions {
@@ -219,19 +236,23 @@
     border: none;
     border-radius: 7px;
     padding: 10px 15px;
-    background: #314563;
+    background: var(--primary);
     color: white;
     font-size: 13px;
     cursor: pointer;
     text-decoration: none;
 }
 
+.btn-save:hover {
+    background: var(--primary-light);
+}
+
 .btn-cancel {
     display: inline-block;
     border-radius: 7px;
     padding: 10px 15px;
-    background: #e8eef8;
-    color: #314563;
+    background: #e5f2e9;
+    color: var(--primary-dark);
     font-size: 13px;
     text-decoration: none;
 }
@@ -248,15 +269,21 @@
     .form-page {
         padding: 15px;
     }
-}
-   .form-card {
+
+    .form-card {
         padding: 20px;
     }
+}
+
+/* =========================================
+   FORM EDIT PELANGGAN
+========================================= */
+
 .edit-form-container {
     width: 100%;
     min-height: 100vh;
     padding: 40px 20px;
-    background: #f4f6fb;
+    background: var(--background);
 }
 
 .edit-form-container .form-card {
@@ -266,7 +293,7 @@
     padding: 30px;
     background: white;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(20, 35, 60, 0.04);
+    box-shadow: 0 4px 15px rgba(20, 60, 35, 0.05);
 }
 
 .edit-form-container .form-heading {
@@ -275,7 +302,7 @@
 
 .edit-form-container .form-heading h1 {
     font-size: 36px;
-    color: #24344d;
+    color: var(--primary-dark);
     margin-bottom: 0;
 }
 
@@ -290,6 +317,6 @@
 }
 
 .edit-form-container .form-group input[readonly] {
-    background: #f8f9fb;
+    background: #f0f5f1;
     color: #526176;
 }
