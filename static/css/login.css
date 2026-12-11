@@ -1,4 +1,4 @@
-
+﻿
 :root {
     --primary: #176b3a;
     --primary-dark: #104d2b;
@@ -37,7 +37,7 @@ body {
             rgba(16, 77, 43, 0.92),
             rgba(23, 107, 58, 0.82)
         ),
-        url("../images/Background%20UCA.jpg") center/cover no-repeat;
+        url("/images/Background%20UCA.jpg") center/cover no-repeat;
     color: white;
     padding: 55px 65px;
     display: flex;
